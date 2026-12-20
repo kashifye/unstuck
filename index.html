@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>unstuck — 60-second doomscroll circuit-breaker</title>
+  <meta name="description" content="Break out of doomscrolling, algorithm fatigue, and executive freeze in 60 seconds. Physiological sigh, 2-minute micro-step, brown noise, zero sign-up." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>unstuck</span>
+      </div>
+      <div class="streak" id="streakBadge" title="Loops broken locally on this device">0 loops broken</div>
+    </header>
+
+    <section class="card" id="step-sigh">
+      <p class="eyebrow">Step 1 · State interrupt</p>
+      <h1>Stop the scroll. Reset your nervous system.</h1>
+      <p class="sub">Doomscrolling locks your brain in low-effort novelty chasing. One physiological sigh cycle drops arousal fast.</p>
+
+      <div class="breath-wrap">
+        <div class="breath-ring" id="breathRing">
+          <div class="breath-core">
+            <span id="breathPhase">Ready</span>
+            <small id="breathCount">4 · 2 · 6</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="startBreathBtn">Start 3-cycle reset</button>
+        <button class="btn ghost" id="skipToStep2">I'm calm →</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="step-micro">
+      <p class="eyebrow">Step 2 · Zeigarnik micro-step</p>
+      <h1>Make it embarrassingly small.</h1>
+      <p class="sub">Your brain resists vague tasks. Name the thing you're avoiding, then shrink the first action to under 120 seconds.</p>
+
+      <label class="field">
+        <span>What are you putting off?</span>
+        <input type="text" id="taskInput" maxlength="90" placeholder="e.g. reply to that email, study ch. 4, clean my desk" />
+      </label>
+
+      <label class="field">
+        <span>Smallest physical first move (under 2 min)</span>
+        <input type="text" id="microInput" maxlength="90" placeholder="e.g. open the doc and write one ugly sentence" />
+      </label>
+
+      <div class="chips" id="presetChips">
+        <button type="button" class="chip" data-micro="Put phone across the room, face down">Phone away</button>
+        <button type="button" class="chip" data-micro="Open the file and write 3 messy bullets">3 messy bullets</button>
+        <button type="button" class="chip" data-micro="Drink one full glass of water">Water reset</button>
+        <button type="button" class="chip" data-micro="Clear 3 objects off my desk">Clear 3 items</button>
+      </div>
+
+      <label class="field">
+        <span>If–then anchor (optional)</span>
+        <input type="text" id="cueInput" maxlength="90" placeholder="e.g. When I finish this breath, I open VS Code" />
+      </label>
+
+      <div class="actions">
+        <button class="btn primary" id="startSprintBtn">Start focus sprint →</button>
+        <button class="btn ghost" id="backToStep1">← Back</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="step-sprint">
+      <p class="eyebrow">Step 3 · Single-task lock</p>
+      <h1 id="activeMicro">Do just the first move.</h1>
+      <p class="sub" id="activeTask"></p>
+
+      <div class="timer-display" id="timerDisplay">02:00</div>
+
+      <div class="duration-row" id="durationRow">
+        <button type="button" class="pill active" data-sec="120">2 min</button>
+        <button type="button" class="pill" data-sec="300">5 min</button>
+        <button type="button" class="pill" data-sec="900">15 min</button>
+        <button type="button" class="pill" data-sec="1500">25 min</button>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="toggleTimerBtn">Pause</button>
+        <button class="btn ghost" id="noiseBtn">Brown noise: Off</button>
+        <button class="btn ghost" id="finishBtn">Done ✓</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="step-done">
+      <p class="eyebrow">Loop broken</p>
+      <h1>Momentum beats motivation.</h1>
+      <p class="sub" id="doneSummary">You just interrupted autopilot and acted on your own terms.</p>
+      <div class="history" id="historyList"></div>
+      <div class="actions">
+        <button class="btn primary" id="restartBtn">Do another reset</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>100% private · stored only in your browser · zero sign-up</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
